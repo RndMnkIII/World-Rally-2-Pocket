@@ -3,7 +3,8 @@
         "magic": "APF_VER_1",
         "metadata": {
             "platform_ids": [
-                "wrally2"
+                "wrally2",
+                "analogizer"
             ],
             "shortname": "World Rally 2",
             "description": "Gaelco's World Rally 2",
@@ -22,7 +23,7 @@
             },
             "hardware": {
                 "link_port": false,
-                "cartridge_adapter": -1
+                "cartridge_adapter": 0
             }
         },
         "cores": [

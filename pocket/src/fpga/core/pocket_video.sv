@@ -35,6 +35,9 @@
 //        cycle after VS, because the timing is per board and may move.
 //        (World Rally 2: vsync from line 250, hsync at pixels 408-455.)
 //      - DE high for the whole active line and RGB zero whenever DE is low.
+//      - Blank (Analogizer builds): the picture goes black, DE and the syncs
+//        unchanged, so the Pocket's own screen can be switched off while the
+//        analog output is in use. Tied low, the module is as it was.
 //      - One clear cycle between HS and DE either way: the board's hsync sits
 //        24 pixels into a 128-pixel blanking window, so this holds by construction and
 //        is not re-checked here.
@@ -46,6 +49,7 @@ module pocket_video (
     input  wire        ce_pix,
     input  wire        hs, vs, hblank, vblank,
     input  wire [7:0]  r, g, b,
+    input  wire        blank,          // black picture (clk): Analogizer's "blank Pocket screen"
 
     input  wire        clk_vid,        // 8 MHz, same PLL as clk
     output reg  [23:0] video_rgb,
@@ -60,7 +64,7 @@ module pocket_video (
     reg        hold_de, hold_hs, hold_vs;
 
     always @(posedge clk) if (ce_pix) begin
-        hold_rgb <= {r, g, b};
+        hold_rgb <= blank ? 24'h000000 : {r, g, b};
         hold_de  <= ~(hblank | vblank);
         hold_hs  <= hs;
         hold_vs  <= vs;

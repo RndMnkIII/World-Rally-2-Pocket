@@ -1,6 +1,6 @@
 ![World Rally 2 banner](pocket/art/wrally2-banner.png)
 
-# World Rally 2 for the Analogue Pocket
+# World Rally 2 for the Analogue Pocket with Analogizer Support
 
 **Gaelco's 1995 rally racer, now on the Analogue Pocket!**
 
@@ -58,6 +58,8 @@ or you can use a tool like Pocket Updater.
 | Select | insert coin |
 | Start | start |
 
+An **Analogizer** build (analog video and SNAC pads, including PlayStation and N64) is on the `analogizer` branch; see [`Analogizer.md`](Analogizer.md).
+
 The Analogue Pocket menu has the usual **Display Mode** and **Controls**
 entries, and opening it pauses the game. Under **Core Settings** there are
 three options:
@@ -80,6 +82,7 @@ three options:
 - **alphanu1** – the SDRAM controller, from the Kaneko16 MiSTer core.
 - **agg23** – the Pocket utilities used for loading and audio.
 - **Analogue** – the openFPGA core framework.
+- **RndMnkIII** – the Analogizer layer and the `analogizer` branch (analog video, SNAC controllers).
 - **The MAME team** – whose work on Gaelco's boards was referenced.
 - Pocket port by **Frazilpop**.
 
