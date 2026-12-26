@@ -154,3 +154,16 @@ if {[get_collection_size [get_keepers -nowarn $rp_addr]] == 0 || [get_collection
     post_message -type error "core_constraints.sdc: no keepers match '$rp_addr' or '$sd_addr'; the SDRAM ports' hold multicycle would be a no-op. Fix the instance names."
 }
 set_multicycle_path -from [get_keepers $rp_addr] -to [get_keepers $sd_addr] -hold -end 1
+
+# ------------------------------------------- YPbPr 480 at the NTSC rate
+#
+# core/pll_retune.sv can raise the whole PLL by 1.274 % (864 -> 875.01 MHz) so
+# the game runs at 59.94 Hz. STA only sees the static, native configuration, so
+# that much of each setup relationship is taken away here as extra uncertainty:
+# 48 MHz 0.27 ns, 96 MHz (and the half-cycle paths to the SDRAM pins) 0.14 ns,
+# the SDRAM read path (1.5 cycles of 96 MHz) 0.20 ns.
+set pll_all [get_clocks "${pll_path}|*"]
+set_clock_uncertainty -setup -add -from $pll_all -to $clk_core  0.27
+set_clock_uncertainty -setup -add -from $pll_all -to $clk_sdram 0.14
+set_clock_uncertainty -setup -add -from $pll_all -to [get_clocks {dram_clk_pin}] 0.14
+set_clock_uncertainty -setup -add -from [get_clocks {dram_clk_pin}] -to $clk_sdram 0.20
