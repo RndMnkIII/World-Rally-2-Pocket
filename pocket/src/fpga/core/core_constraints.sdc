@@ -6,16 +6,15 @@
 
 # ------------------------------------------------------------------ clocks
 #
-# The PLL's output counters, by the path derive_pll_clocks gives them
-# (cyclonev_pll|counter[n] because the PLL is the reconfigurable Cyclone V one). The
+# The PLL's output counters, by the path derive_pll_clocks gives them. The
 # path is core_top's `mp1` -> mf_pllbase's `mf_pllbase_inst` -> `altera_pll_i`;
 # renaming any level silently breaks every line below, so it is checked.
 set pll_path {ic|mp1|mf_pllbase_inst|altera_pll_i}
-set clk_core     [get_clocks -nowarn "${pll_path}|cyclonev_pll|counter\[0\].output_counter|divclk"]
-set clk_sdram    [get_clocks -nowarn "${pll_path}|cyclonev_pll|counter\[1\].output_counter|divclk"]
-set clk_sdram_ps [get_clocks -nowarn "${pll_path}|cyclonev_pll|counter\[2\].output_counter|divclk"]
-set clk_vid      [get_clocks -nowarn "${pll_path}|cyclonev_pll|counter\[3\].output_counter|divclk"]
-set clk_vid90    [get_clocks -nowarn "${pll_path}|cyclonev_pll|counter\[4\].output_counter|divclk"]
+set clk_core     [get_clocks -nowarn "${pll_path}|general\[0\].gpll~PLL_OUTPUT_COUNTER|divclk"]
+set clk_sdram    [get_clocks -nowarn "${pll_path}|general\[1\].gpll~PLL_OUTPUT_COUNTER|divclk"]
+set clk_sdram_ps [get_clocks -nowarn "${pll_path}|general\[2\].gpll~PLL_OUTPUT_COUNTER|divclk"]
+set clk_vid      [get_clocks -nowarn "${pll_path}|general\[3\].gpll~PLL_OUTPUT_COUNTER|divclk"]
+set clk_vid90    [get_clocks -nowarn "${pll_path}|general\[4\].gpll~PLL_OUTPUT_COUNTER|divclk"]
 
 # An empty collection turns set_clock_groups and set_multicycle_path into
 # silent no-ops and the build "passes" untimed. Here that is an error, not a
@@ -33,7 +32,7 @@ foreach {name c} [list core $clk_core sdram $clk_sdram sdram_ps $clk_sdram_ps \
 # the pin-side clock carries the real output delay and the I/O constraints
 # below are relative to the clock edge at the pin.
 create_generated_clock -name dram_clk_pin \
-    -source [get_pins "${pll_path}|cyclonev_pll|counter\[2\].output_counter|divclk"] \
+    -source [get_pins "${pll_path}|general\[2\].gpll~PLL_OUTPUT_COUNTER|divclk"] \
     [get_ports {dram_clk}]
 
 # ---------------------------------------------------------- clock groups
@@ -155,16 +154,3 @@ if {[get_collection_size [get_keepers -nowarn $rp_addr]] == 0 || [get_collection
     post_message -type error "core_constraints.sdc: no keepers match '$rp_addr' or '$sd_addr'; the SDRAM ports' hold multicycle would be a no-op. Fix the instance names."
 }
 set_multicycle_path -from [get_keepers $rp_addr] -to [get_keepers $sd_addr] -hold -end 1
-
-# ------------------------------------------- YPbPr 480 at the NTSC rate
-#
-# core/pll_retune.sv can raise the whole PLL by 1.274 % (864 -> 875.01 MHz) so
-# the game runs at 59.94 Hz. STA only sees the static, native configuration, so
-# that much of each setup relationship is taken away here as extra uncertainty:
-# 48 MHz 0.27 ns, 96 MHz (and the half-cycle paths to the SDRAM pins) 0.14 ns,
-# the SDRAM read path (1.5 cycles of 96 MHz) 0.20 ns.
-set pll_all [get_clocks "${pll_path}|*"]
-set_clock_uncertainty -setup -add -from $pll_all -to $clk_core  0.27
-set_clock_uncertainty -setup -add -from $pll_all -to $clk_sdram 0.14
-set_clock_uncertainty -setup -add -from $pll_all -to [get_clocks {dram_clk_pin}] 0.14
-set_clock_uncertainty -setup -add -from [get_clocks {dram_clk_pin}] -to $clk_sdram 0.20

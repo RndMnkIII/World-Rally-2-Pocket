@@ -1,21 +1,17 @@
 Unofficial **Analogizer** build of Frazilpop's World Rally 2 core for Analogue Pocket (core version 1.0.0).
 
-## New in v1.0.0-analogizer.3
+## New in v1.0.0-analogizer.4
 
-- The ZIP now creates the two folders you have to fill: `Assets/wrally2/common/` (ROMs) and `Assets/analogizer/common/` (`analogizer.bin`).
-
-## Since v1.0.0-analogizer.1
-
-- **YPbPr 480i and 480p** (NTSC scan), in the core menu: *Analog YPbPr* (240p, 480i, 480p). Needs `analogizer.bin` set to YPbPr.
-- *YPbPr 480 rate*: **Native** keeps the game at 59.19 Hz (1.3 % under NTSC). **NTSC 59.94** speeds the whole core up by 1.27 %: game, CPU and sound (slightly higher pitch).
-- The core PLL is now fractional and reconfigurable, **also in the default 240p mode**: please report any instability.
+- Fixes analogizer.2 and .3, which did not start ("Core not ready to run"): the original core PLL is back.
+- **YPbPr 480i and 480p**, in the core menu: *Analog YPbPr* (240p, 480i, 480p), at the game's own refresh rate. Needs `analogizer.bin` set to YPbPr.
+- The ZIP creates the folders `Assets/wrally2/common/` and `Assets/analogizer/common/`.
 
 ## What it adds
 
 - Analog video on the Analogizer adapter at the game's native 15.6 kHz: RGBS, RGsB, YPbPr, Y/C and scandoubler; YPbPr also in 480i/480p.
 - SNAC controllers: DB15, NES, SNES, PC Engine, PlayStation (digital and analog) and N64, for the board's two players.
 
-Full guide: [Analogizer.md](https://github.com/RndMnkIII/World-Rally-2-Pocket/blob/v1.0.0-analogizer.3/Analogizer.md)
+Full guide: [Analogizer.md](https://github.com/RndMnkIII/World-Rally-2-Pocket/blob/v1.0.0-analogizer.4/Analogizer.md)
 
 ## Install
 
