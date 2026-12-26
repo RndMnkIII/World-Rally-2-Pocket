@@ -35,7 +35,7 @@ The board's native raster is 384 × 240 visible inside 512 × 264 total, at an 8
 - The Pocket screen can be blanked from the Analogizer configuration.
 - The core draws the one-screen game, as on the Pocket: the arcade's second monitor is not output.
 
-## YPbPr 480i / 480p (NTSC scan) - branch `ypbpr-480`, not tested on hardware
+## YPbPr 480i / 480p (NTSC scan) - not tested on hardware
 
 With `analogizer.bin` set to **YPbPr**, the core menu has two more settings:
 
