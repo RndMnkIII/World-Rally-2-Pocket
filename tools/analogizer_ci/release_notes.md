@@ -1,16 +1,15 @@
 Unofficial **Analogizer** build of Frazilpop's World Rally 2 core for Analogue Pocket (based on core version 1.0.0).
 
-## New in v1.0.1
+## New in v1.0.2
 
-- **YPbPr 480i and 480p**, in the core menu: *Analog YPbPr* (240p, 480i, 480p), at the game's own refresh rate. Needs `analogizer.bin` set to YPbPr.
-- The ZIP creates the folders `Assets/wrally2/common/` and `Assets/analogizer/common/`.
+- **SNAC analog sticks steer with the X axis only** (PlayStation and N64): up and down on the stick no longer do anything. The D-pad is unchanged.
 
 ## What it adds
 
 - Analog video on the Analogizer adapter at the game's native 15.6 kHz: RGBS, RGsB, YPbPr, Y/C and scandoubler; YPbPr also in 480i/480p.
 - SNAC controllers: DB15, NES, SNES, PC Engine, PlayStation (digital and analog) and N64, for the board's two players.
 
-Full guide: [Analogizer.md](https://github.com/RndMnkIII/World-Rally-2-Pocket/blob/v1.0.1/Analogizer.md)
+Full guide: [Analogizer.md](https://github.com/RndMnkIII/World-Rally-2-Pocket/blob/v1.0.2/Analogizer.md)
 
 ## Install
 
